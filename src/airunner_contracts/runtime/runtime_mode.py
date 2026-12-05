@@ -8,3 +8,4 @@ class RuntimeMode(str, Enum):
 
     LOCAL_FALLBACK = "local_fallback"
     IN_PROCESS = "in_process"
+    CLOUD = "cloud"

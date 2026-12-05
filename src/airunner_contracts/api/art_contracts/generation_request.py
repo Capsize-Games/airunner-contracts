@@ -1,6 +1,6 @@
 """Image generation request."""
 
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel
 
@@ -9,6 +9,7 @@ class GenerationRequest(BaseModel):
     """Image generation request."""
 
     prompt: str
+    provider: Literal["local", "muse"] = "local"
     negative_prompt: Optional[str] = ""
     width: int = 1024
     height: int = 1024
