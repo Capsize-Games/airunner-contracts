@@ -25,3 +25,12 @@ internals and moves over once those are factored out.
 Engine and desktop builds keep working from their in-tree copies.
 Adopting this package (dependency + import rewrite) is tracked
 separately; nothing here changes runtime behavior.
+
+## Migration Notes
+
+- `SignalCode.TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL` now resolves to
+  `"TTSGeneratorWorker_add_to_stream_signal"` to match `airunner-common`
+  and `airunner-services`. Consumers migrating from the earlier
+  `"tts_generator_worker_add_to_stream"` wire string can use
+  `airunner_contracts.enums.normalize_signal_code_value()` (or reference
+  `LEGACY_TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL`).

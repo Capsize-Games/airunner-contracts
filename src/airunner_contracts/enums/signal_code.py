@@ -1,6 +1,22 @@
-"""Cross-process and cross-layer signal identifiers."""
+"""Cross-process and cross-layer signal identifiers.
+
+Deliberate drift-resolution note:
+
+* ``SignalCode.TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL`` is canonicalized to
+  ``"TTSGeneratorWorker_add_to_stream_signal"`` to match
+  ``airunner_common.contract_enums.SignalCode`` and
+  ``airunner_services.workers.tts_generator_worker``. Earlier drafts of
+  ``airunner-contracts`` carried the drifted lowercase string
+  ``"tts_generator_worker_add_to_stream"``; ``LEGACY_TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL``
+  and ``normalize_signal_code_value()`` are provided for callers normalizing
+  legacy wire payloads.
+"""
 
 from enum import Enum
+
+LEGACY_TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL = (
+    "tts_generator_worker_add_to_stream"
+)
 
 
 class SignalCode(Enum):
@@ -92,7 +108,7 @@ class SignalCode(Enum):
     STT_STOP_CAPTURE_SIGNAL = "stt_stop_capture"
     TOGGLE_LLM_SIGNAL = "toggle_llm_signal"
     TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL = (
-        "tts_generator_worker_add_to_stream"
+        "TTSGeneratorWorker_add_to_stream_signal"
     )
     UPSCALE_COMPLETED = "upscale_completed_signal"
     UPSCALE_FAILED = "upscale_failed_signal"
@@ -129,3 +145,10 @@ class SignalCode(Enum):
     UPDATE_DOWNLOAD_LOG = "update_download_log"
     UPDATE_DOWNLOAD_PROGRESS = "update_download_progress"
     UPDATE_FILE_DOWNLOAD_PROGRESS = "update_file_download_progress"
+
+
+def normalize_signal_code_value(value: str) -> str:
+    """Map legacy signal wire strings to their canonical ``SignalCode`` value."""
+    if value == LEGACY_TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL:
+        return SignalCode.TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL.value
+    return value
