@@ -25,7 +25,11 @@ from airunner_contracts.enums.normalizers import (
     normalize_image_generator_name,
 )
 from airunner_contracts.enums.scheduler import Scheduler
-from airunner_contracts.enums.signal_code import SignalCode
+from airunner_contracts.enums.signal_code import (
+    LEGACY_TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL,
+    SignalCode,
+    normalize_signal_code_value,
+)
 from airunner_contracts.enums.tts_model import TTSModel
 
 # Keep legacy alias so any external code importing StableDiffusionVersion
@@ -41,6 +45,7 @@ __all__ = [
     "Gender",
     "GeneratorSection",
     "ImageGenerator",
+    "LEGACY_TTS_GENERATOR_WORKER_ADD_TO_STREAM_SIGNAL",
     "LLMActionType",
     "Mode",
     "ModelService",
@@ -53,4 +58,5 @@ __all__ = [
     "TTSModel",
     "normalize_art_version",
     "normalize_image_generator_name",
+    "normalize_signal_code_value",
 ]
